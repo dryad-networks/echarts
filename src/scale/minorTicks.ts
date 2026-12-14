@@ -38,6 +38,7 @@ export function getMinorTicks(
     //  rather than log-transformed value, due to an odd effect when breaks exist.
     const minorTicks = [];
     const extent = scale.getExtent();
+    let prevInterval = 0;
 
     for (let i = 1; i < ticks.length; i++) {
         const nextTick = ticks[i];
@@ -49,14 +50,19 @@ export function getMinorTicks(
             continue;
         }
 
+        let prevTickValue = prevTick.value;
+        if (i === 1 && ticks.length > 2) {
+            prevTickValue = nextTick.value - (ticks[i + 1].value - nextTick.value);
+        }
         let count = 0;
         const minorTicksGroup = [];
-        const interval = nextTick.value - prevTick.value;
+        const interval = Math.max(prevInterval, nextTick.value - prevTickValue);
+        prevInterval = interval;
         const minorInterval = interval / splitNumber;
         const minorIntervalPrecision = getIntervalPrecision(minorInterval);
 
         while (count < splitNumber - 1) {
-            const minorTick = round(prevTick.value + (count + 1) * minorInterval, minorIntervalPrecision);
+            const minorTick = round(prevTickValue + (count + 1) * minorInterval, minorIntervalPrecision);
 
             // For the first and last interval. The count may be less than splitNumber.
             if (minorTick > extent[0] && minorTick < extent[1]) {
