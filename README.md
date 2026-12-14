@@ -1,3 +1,11 @@
+## About this fork
+
+This fork contains a couple of quality-of-life fixes that have not been merged upstream yet:
+- Timezone support (https://github.com/apache/echarts/pull/21739)
+- Fix for minorTicks spacing on first and last intervals (https://github.com/apache/echarts/issues/18422)
+
+It also includes a custom deployment command and GitHub workflow that pushes a minimum-viable version of the repository incuding build artifacts to a separate `dryad-dist` branch, which can be consumed directly by NPM.
+
 # Apache ECharts
 
 <a href="https://echarts.apache.org/">
