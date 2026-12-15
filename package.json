@@ -71,7 +71,7 @@
     "lint:nocache:list": "npm run lint:nocache -- --debug 2>&1 | grep \"filePath\"",
     "lint:fix": "npx eslint --fix \"src/**/*.ts\" \"ssr/client/src/**/*.ts\" \"extension-src/**/*.ts\"",
     "lint:dist": "echo 'It might take a while. Please wait ...' && npx jshint --config .jshintrc-dist dist/echarts.js",
-    "deploy": "gh-pages -d . -b dryad-dist -s \"@(package.json|dist/**/*|*.js|i18n/**/*|theme/**/*|types/**/*|extension/**/*|ssr/client/index.js)\" -v \"@(.*|.**/*|**/.*|.github/**/*|.github/workflows/.scripts/*)\" -u \"github-actions-bot <support+actions@github.com>\""
+    "deploy": "gh-pages -d . -b dryad-dist -s \"@(package.json|dist/**/*|*.js|lib/**/*|i18n/**/*|theme/**/*|types/**/*|extension/**/*|ssr/client/index.js)\" -v \"@(.*|.**/*|**/.*|.github/**/*|.github/workflows/.scripts/*)\" -u \"github-actions-bot <support+actions@github.com>\""
   },
   "dependencies": {
     "tslib": "2.3.0",
