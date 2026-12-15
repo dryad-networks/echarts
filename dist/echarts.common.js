@@ -50535,11 +50535,16 @@
         return;
       }
       if (illegalPoint(point)) {
+        // BUG: The original logic assumed that dataIndex is stable between connected charts,
+        // which led to unexpected behavior whenever this wasn't the case (cursor disappearing,
+        // tooltip at wrong position etc). The following block will mitigate this by looking up
+        // the closest dataIndex by value.
         if (payload.seriesIndex !== undefined && ((_a = payload.axesInfo) === null || _a === void 0 ? void 0 : _a.length)) {
           var dim = payload.axesInfo[0].axisDim;
           var targetValue = payload.axesInfo[0].value;
           var series = ecModel.getSeriesByIndex(payload.seriesIndex);
           var nearestIndex = series.indicesOfNearest(dim, dim, targetValue);
+          // HAZARD: This mutates finder and payload. Should we really do this?
           finder.dataIndex = nearestIndex[0];
         }
         // Used in the default behavior of `connection`: use the sample seriesIndex
