@@ -74953,6 +74953,7 @@ var inner$f = makeInner();
  * @return content of event obj for echarts.connect.
  */
 function axisTrigger(payload, ecModel, api) {
+  var _a;
   var currTrigger = payload.currTrigger;
   var point = [payload.x, payload.y];
   var finder = payload;
@@ -74964,6 +74965,13 @@ function axisTrigger(payload, ecModel, api) {
     return;
   }
   if (illegalPoint(point)) {
+    if (payload.seriesIndex !== undefined && ((_a = payload.axesInfo) === null || _a === void 0 ? void 0 : _a.length)) {
+      var dim = payload.axesInfo[0].axisDim;
+      var targetValue = payload.axesInfo[0].value;
+      var series = ecModel.getSeriesByIndex(payload.seriesIndex);
+      var nearestIndex = series.indicesOfNearest(dim, dim, targetValue);
+      finder.dataIndex = nearestIndex[0];
+    }
     // Used in the default behavior of `connection`: use the sample seriesIndex
     // and dataIndex. And also used in the tooltipView trigger.
     point = findPointFromSeries({
