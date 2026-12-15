@@ -23,7 +23,8 @@ import findPointFromSeries from './findPointFromSeries';
 import GlobalModel from '../../model/Global';
 import ExtensionAPI from '../../core/ExtensionAPI';
 import {
-    Dictionary, Payload, CommonAxisPointerOption, HighlightPayload, DownplayPayload, ScaleDataValue
+    Dictionary, Payload, CommonAxisPointerOption, HighlightPayload, DownplayPayload, ScaleDataValue,
+    DimensionName
 } from '../../util/types';
 import AxisPointerModel, { AxisPointerOption } from './AxisPointerModel';
 import { each, curry, bind, extend, Curry1 } from 'zrender/src/core/util';
@@ -130,6 +131,18 @@ export default function axisTrigger(
     }
 
     if (illegalPoint(point)) {
+        // BUG: The original logic assumed that dataIndex is stable between connected charts,
+        // which led to unexpected behavior whenever this wasn't the case (cursor disappearing,
+        // tooltip at wrong position etc). The following block will mitigate this by looking up
+        // the closest dataIndex by value.
+        if (payload.seriesIndex !== undefined && payload.axesInfo?.length) {
+            const dim = payload.axesInfo[0].axisDim as DimensionName;
+            const targetValue = payload.axesInfo[0].value as number;
+            const series = ecModel.getSeriesByIndex(payload.seriesIndex);
+            const nearestIndex = series.indicesOfNearest(dim, dim, targetValue);
+            // HAZARD: This mutates finder and payload. Should we really do this?
+            finder.dataIndex = nearestIndex[0];
+        }
         // Used in the default behavior of `connection`: use the sample seriesIndex
         // and dataIndex. And also used in the tooltipView trigger.
         point = findPointFromSeries({
