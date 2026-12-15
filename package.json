@@ -75,7 +75,7 @@
   },
   "dependencies": {
     "tslib": "2.3.0",
-    "zrender": "6.1.0"
+    "zrender": "github:ecomfe/zrender#cdd838695175f2ac3cc10ce6972da8233420ca44"
   },
   "devDependencies": {
     "@babel/code-frame": "7.10.4",
